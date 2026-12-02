@@ -1,0 +1,31 @@
+{
+  "files": {
+    "main.css": "/static/css/main.7c126da0.css",
+    "main.js": "/static/js/main.998c7866.js",
+    "static/js/453.1eba7895.chunk.js": "/static/js/453.1eba7895.chunk.js",
+    "static/media/web_dev.png": "/static/media/web_dev.68afa50db49034a1a860.png",
+    "static/media/software-testing.png": "/static/media/software-testing.19b8fab00f5c8e118723.png",
+    "static/media/ai_ml.png": "/static/media/ai_ml.1b77e7ce3cffc79d3ce2.png",
+    "static/media/full_stack.png": "/static/media/full_stack.06ac031085d1449c07c5.png",
+    "static/media/NunitoSans-VariableFont_YTLC,opsz,wdth,wght.ttf": "/static/media/NunitoSans-VariableFont_YTLC,opsz,wdth,wght.61b71ee93d55d9bddead.ttf",
+    "static/media/Philosopher-Bold.ttf": "/static/media/Philosopher-Bold.268819201f9db7c25999.ttf",
+    "static/media/Embedded_Systems.png": "/static/media/Embedded_Systems.b30e60db063e7dccacd2.png",
+    "static/media/android-dev.png": "/static/media/android-dev.f5a97b5557e4f7d035ad.png",
+    "static/media/workshop.png": "/static/media/workshop.f81fdd4e63168bf87de9.png",
+    "static/media/IT_Training.png": "/static/media/IT_Training.1332469053082a014976.png",
+    "static/media/consultancy.png": "/static/media/consultancy.da63dd15cd37c8c281c8.png",
+    "static/media/project-dev.png": "/static/media/project-dev.4db1223dce35b57613fe.png",
+    "static/media/slick.svg": "/static/media/slick.2630a3e3eab21c607e21.svg",
+    "static/media/slick.eot": "/static/media/slick.a4e97f5a2a64f0ab1323.eot",
+    "static/media/slick.ttf": "/static/media/slick.c94f7671dcc99dce43e2.ttf",
+    "static/media/slick.woff": "/static/media/slick.295183786cd8a1389865.woff",
+    "index.html": "/index.html",
+    "main.7c126da0.css.map": "/static/css/main.7c126da0.css.map",
+    "main.998c7866.js.map": "/static/js/main.998c7866.js.map",
+    "453.1eba7895.chunk.js.map": "/static/js/453.1eba7895.chunk.js.map"
+  },
+  "entrypoints": [
+    "static/css/main.7c126da0.css",
+    "static/js/main.998c7866.js"
+  ]
+}

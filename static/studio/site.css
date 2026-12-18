@@ -68,106 +68,58 @@ p {text-wrap:pretty}
 .orange:hover {background:#ff9e67}
 .dark {background:var(--ink);color:var(--paper)}
 .dark:hover {background:#383a32}
-.hero {position:relative;isolation:isolate;background:linear-gradient(#a2c9dd,#d3e5e8 48%,#efe6d3);color:var(--ink);overflow:hidden}
-.hero-layout {position:relative;display:grid;align-items:start;min-height:clamp(34rem,52vw,52rem);padding:clamp(3rem,6.2vw,6.2rem) 0 3rem}
-.hero-copy {min-width:0;max-width:min(46%,38rem)}
-.hero-copy .eyebrow {color:var(--rust)}
+.hero {
+  position:relative;
+  isolation:isolate;
+  overflow:hidden;
+  background:#f6f3eb;
+}
+.hero-layout {
+  position:relative;
+  display:flex;
+  align-items:center;
+  min-height:clamp(35rem,46vw,45rem);
+  padding-block:clamp(3.25rem,4.7vw,5.25rem);
+  pointer-events:none;
+}
+.hero-copy {width:min(44%,32rem);pointer-events:auto}
+.hero-copy .eyebrow {color:#824320;letter-spacing:.1em}
 .title-band .eyebrow {color:#ffab78}
-.hero h1 {font-family:var(--serif);font-size:clamp(4.4rem,6.6vw,7.4rem);font-weight:400;line-height:.92;letter-spacing:-.065em;margin:1.1rem 0 1.35rem}
+.hero h1 {
+  margin:1.25rem 0 1.45rem;
+  font:400 clamp(4.8rem,7.65vw,8.1rem)/.87 var(--serif);
+  letter-spacing:-.064em;
+}
 .hero h1 span,.hero h1 em {display:block}
-.hero h1 em {color:#b84f1a;letter-spacing:-.065em;line-height:.98}
-.hero-copy>p {font-size:clamp(1rem,1.16vw,1.2rem);color:#33372f;max-width:27em;line-height:1.55}
-.hero-actions {gap:1.7rem;margin-top:1.6rem}
+.hero h1 em {color:#9b4525;line-height:.98;letter-spacing:-.058em}
+.hero-copy>p {max-width:36ch;font-size:clamp(1rem,1.22vw,1.2rem);line-height:1.55;color:#393b32}
+.hero-actions {gap:1.65rem;margin-top:1.55rem}
 .text-link {display:inline-flex;align-items:center;position:relative;min-height:2.8rem;font-weight:720;font-size:.94rem;text-decoration:underline;text-decoration-color:#8b8b81;text-underline-offset:.38em}
-.hero .text-link {text-decoration-color:#5f6358}
+.hero .text-link {text-decoration-color:#747366}
 .text-link::after {bottom:.6rem}
-.wood-scene {position:absolute;inset:0;z-index:-1;pointer-events:none;overflow:hidden}
-/* The plate uses the same cover fit and lower-right anchor as the SVG cast above it. */
-.meadow-plate,.meadow-art {position:absolute;inset:0;width:100%;height:100%}
-.meadow-plate {max-width:none;object-fit:cover;object-position:100% 100%}
-/* Only the copy and the skittish squirrels take the pointer; the rest of the scene lets it through. */
-.hero-layout {pointer-events:none}
-.hero-copy {pointer-events:auto}
-.wood-scene.ready .dash {pointer-events:auto}
-/* A soft wash keeps the headline legible over any part of the sky. */
-.wood-scene::after {content:'';position:absolute;inset:0;background:radial-gradient(ellipse 52% 62% at 20% 36%,#f7f2e6b8,#f7f2e600 72%)}
-.task-cards {position:absolute;left:55%;top:47%;margin:0;padding:0;list-style:none;display:grid;justify-items:start;gap:.5rem;font-size:.8rem;line-height:1.2}
-.task-cards li {display:flex;align-items:center;gap:.45rem;padding:.6rem .95rem .6rem .78rem;border-radius:7px;background:#1d1f1bc9;color:#f6f3ea;font-weight:760;border:1px solid #ffffff24;box-shadow:0 14px 28px -14px #191a18a6;backdrop-filter:blur(6px)}
-.task-cards li:nth-child(2) {margin-left:-1.1rem}
-.task-cards li:nth-child(3) {margin-left:.6rem}
-.task-cards li::before {content:'';width:.42rem;height:.42rem;border-radius:50%;background:#8fd673;flex:none}
-.task-cards span {font-weight:500;color:#c3c5bc;margin-right:.2rem}
-.wood-scene.ready .task-cards li {animation:card-float 7s ease-in-out infinite}
-.wood-scene.ready .task-cards li:nth-child(2) {animation-delay:-2.4s}
-.wood-scene.ready .task-cards li:nth-child(3) {animation-delay:-4.7s}
-.wood-scene.ready .task-cards .live::before {animation:live-pulse 1.9s ease-out infinite}
-@keyframes card-float {50% {translate:0 -6px}}
-@keyframes live-pulse {from {box-shadow:0 0 0 0 #8fd673aa} to {box-shadow:0 0 0 .5rem #8fd67300}}
+.wood-scene {position:absolute;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.studio-frame {position:absolute;inset:0 0 0 auto;width:min(100%,128rem)}
+.studio-photo,.wildlife-cast {position:absolute;inset:0;width:100%;height:100%}
+.studio-photo {max-width:none;object-fit:cover;object-position:right bottom}
+.wildlife-cast {overflow:hidden;user-select:none}
+.task-cards {
+  display:flex;
+  width:max-content;
+  max-width:100%;
+  gap:clamp(.75rem,1.65vw,1.8rem);
+  list-style:none;
+  margin:clamp(1.9rem,3.1vw,3rem) 0 0;
+  padding:.95rem 0 0;
+  border-top:1px solid #55584745;
+}
+.task-cards li {font-size:.85rem;line-height:1.4;font-weight:760}
+.task-cards span {display:block;margin-bottom:.23rem;font:500 .75rem/1.3 var(--mono);color:#50564b}
 .gather,.play-icon {visibility:hidden}
-.scene-switch {position:absolute;bottom:.85rem;right:1.25rem;display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:var(--dark);color:var(--paper);border:1px solid var(--muted);transition:border-color .2s}
-.scene-switch:hover {border-color:var(--orange)}
+.scene-switch {position:absolute;right:clamp(.85rem,2.2vw,2rem);bottom:clamp(.85rem,2.2vw,2rem);display:grid;place-items:center;width:44px;height:44px;border-radius:50%;background:#20241ee8;color:#fffaf1;border:1px solid #ffffff85;transition:background-color .2s}
+.scene-switch:hover {background:#363b2f}
 .scene-switch svg {width:17px;height:17px;fill:none;stroke:currentColor;stroke-linecap:round;stroke-width:1.6}
 .scene-switch[data-paused] .pause-icon {visibility:hidden}
 .scene-switch[data-paused] .play-icon {visibility:visible}
-
-/* Poses are registered at the forepaw, with a held pose between climbing strides.
-   Each climber carries its own route and timing in an inline style. */
-.meadow-art {--landing:6px;--hop-time:10.4s;--hop-phase:-4s}
-.wood-scene.ready .climb {animation:climb-tree var(--climb-time) cubic-bezier(.25,.75,.3,1) var(--phase) infinite}
-.wood-scene.ready .climb image {visibility:visible;animation:climb-pose var(--climb-time) steps(1,end) var(--phase) infinite}
-.reach {--extended:1;--folded:0}.gather {--extended:0;--folded:1}
-@keyframes climb-tree {
-  0%,100% {translate:0 0;opacity:0}
-  7%,21% {translate:0 0;opacity:1}
-  25%,33% {translate:var(--step-one)}
-  37%,54% {translate:var(--step-two)}
-  59%,78% {translate:var(--step-three);opacity:1}
-  84%,99.99% {translate:var(--hide);opacity:0}
-}
-@keyframes climb-pose {
-  0%,21%,33%,54%,78% {opacity:var(--folded)}
-  6%,22%,34%,55%,80% {opacity:var(--extended)}
-  24%,36%,58% {opacity:var(--folded)}
-  28%,40%,62% {opacity:var(--extended)}
-}
-.wood-scene.ready .brush {transform-origin:-15px -9px;animation:tail-flick 5.3s ease-in-out infinite}
-.wood-scene.ready .nibble {transform-origin:4px -6px;animation:nibble 4.1s ease-in-out infinite}
-.wood-scene.ready .alt .brush {animation-duration:6.7s;animation-delay:-2.2s}
-.wood-scene.ready .alt .nibble {animation-delay:-2.8s}
-@keyframes tail-flick {
-  0%,32%,52%,100% {transform:rotate(0)}
-  38% {transform:rotate(-3.5deg)} 45% {transform:rotate(1.5deg)}
-  77% {transform:rotate(-1.4deg)}
-}
-@keyframes nibble {
-  0%,39%,55%,72%,100% {transform:rotate(0)}
-  46%,63% {transform:rotate(2deg) scaleY(.992)}
-}
-.wood-scene.ready .bound {animation:branch-bound var(--hop-time) cubic-bezier(.3,.65,.42,1) var(--hop-phase) infinite}
-@keyframes branch-bound {
-  0%,14%,100% {opacity:1;transform:translate(0,0) scale(.94,1.03)}
-  17% {transform:translate(0,2px) scale(.89,.95)}
-  21% {transform:translate(19px,-16px) rotate(-4deg) scale(1.04,.98)}
-  26%,40% {transform:translate(37px,var(--landing)) rotate(3deg) scale(.94,1)}
-  44% {transform:translate(43px,calc(var(--landing) - 5px)) scale(.96,.97)}
-  51%,69% {opacity:1;transform:translate(43px,var(--landing)) scale(.94,1)}
-  75%,84% {opacity:0;transform:translate(60px,var(--landing)) scale(.88,.96)}
-  85% {opacity:0;transform:translate(-17px,0) scale(.94,1)}
-  96% {opacity:1;transform:translate(0,0) scale(.94,1.03)}
-}
-.drift {opacity:0}
-.wood-scene.ready .drift {animation:leaf-fall 12s ease-in infinite -3s}
-.wood-scene.ready .late {animation-delay:-8s;animation-duration:14s}
-.wood-scene.ready .leaf-turn {animation:leaf-turn 3s ease-in-out alternate infinite}
-@keyframes leaf-fall {
-  0%,64%,100% {opacity:0;transform:translate(0,0)}
-  68% {opacity:.85}
-  81% {transform:translate(33px,56px)}
-  95% {opacity:.65}
-  99% {opacity:0;transform:translate(16px,175px)}
-}
-@keyframes leaf-turn {to {transform:rotate(85deg) scaleX(.6)}}
-.wood-scene.ready[data-still] * {animation-play-state:paused}
 .rail-next {border:1px solid #82827966;background:transparent;display:grid;place-items:center;width:2.25rem;height:2.25rem;color:inherit;font:1.5rem/1 var(--mono)}
 .rail-next:hover {background:#92928024}
 .alumni {background:#eeeee7;border-bottom:1px solid var(--line)}
@@ -311,7 +263,7 @@ textarea {resize:vertical}.fields {display:grid;grid-template-columns:1fr 1fr;ga
   .js .nav.open {display:grid;grid-template-columns:1fr 1fr;gap:0 1rem;position:absolute;z-index:4;top:100%;inset-inline:0;width:100%;padding:1rem 1.25rem;background:#282a25;border:1px solid #505149;border-radius:0 0 6px 6px}
   .nav a {min-height:44px}
   .hero-layout {min-height:31rem}
-  .hero-copy {max-width:54vw}
+  .hero-copy {width:49%}
   .hero h1 {font-size:clamp(4rem,8.4vw,5.3rem)}
   .task-cards {display:none}
   .hero-actions {gap:1rem;flex-wrap:wrap}
@@ -323,15 +275,14 @@ textarea {resize:vertical}.fields {display:grid;grid-template-columns:1fr 1fr;ga
   .head-actions {gap:.5rem}.head-register {min-height:44px;padding:.55rem .85rem;font-size:.87rem}
   .split {grid-template-columns:1fr}
   .hero {display:flex;flex-direction:column}
-  .hero {background:linear-gradient(#b6d5e2,#d2e4e7)}
-  .hero-layout {order:-1;min-height:auto;padding:2.5rem 0 .4rem}
-  .hero-copy {max-width:31rem}
-  .hero h1 {font-size:clamp(4.15rem,14vw,5.6rem);margin:.85rem 0 1rem}
-  .hero-copy>p {max-width:26em}
-  .hero-actions {margin-top:1.1rem;gap:1.3rem}
-  .wood-scene {position:relative;z-index:0;height:clamp(15rem,80vw,22rem);margin-top:-1.5rem;mask-image:linear-gradient(transparent,#000 26%)}
-  .wood-scene::after {display:none}
-  .scene-switch {right:.75rem;bottom:.7rem}
+  .hero-layout {order:-1;min-height:0;padding:2.6rem 0 1.15rem}
+  .hero-copy {width:100%;max-width:31rem}
+  .hero h1 {font-size:clamp(4.1rem,14.8vw,6.1rem);margin:1rem 0 1.2rem}
+  .hero-copy>p {max-width:38ch}
+  .hero-actions {margin-top:1.2rem;gap:1.2rem}
+  .wood-scene {position:relative;z-index:0;height:clamp(14.5rem,66vw,21rem)}
+  .studio-frame {inset:auto 0 0 auto;width:163%;height:138%}
+  .scene-switch {right:.85rem;bottom:.85rem}
   .alumni-inner {gap:.8rem;padding:1rem 0}
   .alumni h2 {font-size:.9rem;padding-right:.8rem}
   .logo-rail {gap:1.45rem}.logo-rail img {width:5rem;height:1.65rem}

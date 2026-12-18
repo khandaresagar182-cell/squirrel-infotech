@@ -15,16 +15,6 @@ function forager(x, ground, size, facingLeft = false, className = '') {
   return `<g transform="translate(${x} ${ground})">${foragerPose(size, facingLeft, className)}</g>`;
 }
 
-// A forager that bolts when touched. site.mjs swaps it to the bounding pose and runs it by
-// `run` (plate units) along the ground, then brings it home again.
-function skittish(x, ground, size, facingLeft, [runX, runY]) {
-  const width = size * 1.1;
-  return `<g transform="translate(${x} ${ground})"><g class="dash" data-run="${runX} ${runY}" data-face="${facingLeft ? -1 : 1}">
-    <g class="dash-sit">${foragerPose(size, facingLeft, 'alt')}</g>
-    <g class="dash-run" opacity="0"><g class="dash-face" transform="scale(${facingLeft ? -1 : 1} 1)"><g class="dash-body">${print('squirrel-bound', -width / 2, -width * .54, width, width * .55)}</g></g></g>
-  </g></g>`;
-}
-
 // `route` sets the climb timing and strides as CSS custom properties.
 function climber(x, y, mirrored, route = '') {
   // The origin is the reaching forepaw. Both poses share this contact point.
@@ -40,22 +30,7 @@ function runner(x, y, width, mirrored) {
   </g></g>`;
 }
 
-function driftingLeaf(x, y, late = false) {
-  return `<g transform="translate(${x} ${y})"><g class="drift${late ? ' late' : ''}"><g class="leaf-turn">
-    <path fill="var(--orange)" d="M0 0Q-3-8 3-13Q6-10 6-8Q10-15 12-14Q14-12 12-8Q18-12 20-10Q19-5 15-2Q20-2 19 1Q13 5 4 3Z"/>
-    <path fill="none" stroke="var(--ink)" stroke-width="1.2" d="M-4 5Q6 1 16-7"/>
-  </g></g></g>`;
-}
-
-function nut(x, y, angle = 0, size = 1) {
-  return `<g transform="translate(${x} ${y}) rotate(${angle}) scale(${size})"><path fill="#7b4a22" d="M-5.5-1q0 9 5.5 11q5.5-2 5.5-11z"/><path fill="#4d3018" d="M-6.5-1q1-6 6.5-6t6.5 6q-6.5 1.6-13 0z"/></g>`;
-}
-
-// ── Home hero ────────────────────────────────────────────────────────────────────────────
-// A daylight meadow in a 1920 × 1080 frame, anchored to the lower right so the tree and its
-// squirrels stay in view while the open sky on the left carries the headline.
-// The backdrop is drawn here and baked to hero-meadow-*.webp by bake-meadow.mjs, so its filters
-// run once at build time instead of on every animation frame.
+// Source for the original painted backdrop, used by bake-meadow.mjs.
 function seeded(seed) {
   return () => {
     seed = seed + 0x6D2B79F5 | 0;
@@ -214,32 +189,6 @@ export function meadowBackdrop(base = art) {
   <g filter="url(#m-soft)">${meadowGrass(random, true)}${flowers(random, 60)}</g>
 </svg>`;
 }
-
-// Cast positions are in oak-east plate units (the plate is scaled into the right of the frame).
-const route = (time, phase, strides) => `--climb-time:${time};--phase:${phase};` +
-  ['step-one', 'step-two', 'step-three', 'hide'].map((name, i) => `--${name}:${strides[i]}`).join(';');
-const meadowCast = [
-  driftingLeaf(178, 305), driftingLeaf(470, 250, true),
-  forager(318, 314, 92, true),
-  climber(399, 572, false, route('16.8s', '-10.1s', ['18px -58px', '27px -107px', '16px -160px', '36px -190px'])),
-  climber(566, 640, false, route('19.4s', '-3.2s', ['6px -62px', '14px -121px', '9px -178px', '22px -214px'])),
-  runner(-280, 650, 84, false),
-  nut(176, 714, -20), nut(292, 731, 35, .9),
-  skittish(235, 711, 132, true, [-250, 40]),
-  nut(-398, 770, 15, 1.1), nut(-462, 776, -40),
-  skittish(-430, 770, 106, false, [290, -48])
-].join('');
-
-const taskCards = `<ul class="task-cards">
-    <li class="live"><span>Lab running</span>Full-stack project</li>
-    <li><span>Build passed</span>Android app</li>
-    <li><span>Deployed</span>Student portfolio</li>
-  </ul>`;
-
-// The plate and the cast use the same cover/slice fit, anchored bottom right, so they stay registered.
-export const meadow = `<div class="wood-scene meadow-scene" aria-hidden="true"><img class="meadow-plate" src="${art}hero-meadow-1440.webp" srcset="${art}hero-meadow-1440.webp 1440w, ${art}hero-meadow-2880.webp 2880w" sizes="(max-width:44rem) 180vw, 100vw" alt="" width="1920" height="1080" fetchpriority="high"><svg class="meadow-art" viewBox="0 0 1920 1080" preserveAspectRatio="xMaxYMax slice" aria-hidden="true" focusable="false"><g transform="translate(1010 0) scale(1.362)">${meadowCast}</g></svg>${taskCards}</div>`;
-export const motionSwitch = `<button class="scene-switch" type="button" hidden aria-label="Pause woodland animation" title="Pause woodland animation">
-  <svg viewBox="0 0 20 20" aria-hidden="true"><path class="pause-icon" d="M7 5v10m6-10v10"/><path class="play-icon" d="m7 4 8 6-8 6z"/></svg></button>`;
 
 // Reframe a particular encounter for each page, keeping these smaller plates still.
 const vignettes = {

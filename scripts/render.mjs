@@ -2,7 +2,8 @@
 import { mkdirSync, readdirSync, writeFileSync } from 'node:fs';
 import { dirname } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { acorn, meadow, motionSwitch, vignette } from './woodland.mjs';
+import { acorn, vignette } from './woodland.mjs';
+import { studioScene, motionSwitch } from './studio-scene.mjs';
 
 const base = new URL('../', import.meta.url);
 const art = '/assets/studio/';
@@ -65,9 +66,14 @@ function serviceCard([category,title,desc,image], featured) {
   return featured ? `<a class="service-card reveal" href="/services#${image}">${body}</a>` : `<article class="service-card reveal" id="${image}">${body}</article>`;
 }
 function home() {
-  return `<section class="hero" aria-labelledby="hero-title">${meadow}<div class="wrap hero-layout"><div class="hero-copy">${eyebrow('IT training & development')}<h1 id="hero-title"><span>Theory into</span> <em>practice.</em></h1>
-    <p>Build real projects with industry mentors. Hands-on IT training and development in Satara and online.</p>
-    <div class="hero-actions">${button('/services','Explore services','orange')}<a class="text-link" href="/about-us">About the institute</a></div>
+  return `<section class="hero" aria-labelledby="hero-title">${studioScene}<div class="wrap hero-layout"><div class="hero-copy">${eyebrow('Software development & IT training')}<h1 id="hero-title"><span>Squirrel’s</span> <em>Infotech.</em></h1>
+    <p>We build web and mobile apps for businesses. Our mentors help students build their own through hands-on projects in Satara and online.</p>
+    <div class="hero-actions">${button('/services','Explore services','orange')}<a class="text-link" href="/about-us">About the company</a></div>
+    <ul class="task-cards" aria-label="Project activity">
+      <li><span>Lab running</span>Full-stack project</li>
+      <li><span>Build passed</span>Android app</li>
+      <li><span>Deployed</span>Student portfolio</li>
+    </ul>
     </div></div>${motionSwitch}</section>
     ${alumni()}
     <section class="section wrap"><div class="section-heading reveal"><div>${eyebrow('Our services')}<h2>Explore the disciplines<span>.</span></h2></div><a class="text-link" href="/services">View all 12 services</a></div>

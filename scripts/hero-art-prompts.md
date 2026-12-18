@@ -1,8 +1,8 @@
-# Home hero — painted meadow plate
+# Painted meadow art reference
 
-The home hero (`meadow` in `woodland.mjs`) draws a 1920 × 1080 frame anchored to the
-**lower right**. Desktop crops up to the top 25 %, and phones show only the right ~60 %.
-The animated squirrels are separate layers, so the painting is an empty stage.
+The current homepage uses the studio garden photograph and palm squirrel frames.
+`studio-scene.mjs` places the animals on the branches in a 1600 × 900 coordinate
+system. The prompts below document the earlier painted meadow.
 
 ## How to generate
 
@@ -14,10 +14,8 @@ The animated squirrels are separate layers, so the painting is an empty stage.
 
 Generate 3–4 options and pick the one with the **clearest trunk and long branch** and
 the **calmest upper-left sky**. Save the PNG to `assets/image/home/hero/hero-meadow.png`.
-The hero loads `assets/studio/hero-meadow-1440.webp` and `hero-meadow-2880.webp`, which
-`bake-meadow.mjs` currently draws from `meadowBackdrop()`. A painted plate replaces those
-two files (1440 × 810 and 2880 × 1620), and the squirrel cast in `woodland.mjs` is then
-re-registered to the new tree: climb routes, the branch seat, the root seat and the run paths.
+`bake-meadow.mjs` reproduces the original 1440 × 810 and 2880 × 1620 meadow plates
+from `meadowBackdrop()` in `woodland.mjs`.
 
 ---
 

@@ -223,6 +223,7 @@ footer a:hover {text-decoration:underline}
 .title-band p {color:#d1d2cb;max-width:52ch;font-size:1.12rem}
 .feature-video,.gallery img,.gallery video {width:100%;border-radius:5px;object-fit:cover;background:#222}
 .feature-video {aspect-ratio:1.6;object-fit:contain}
+.feature-video.portrait {aspect-ratio:9/16;width:auto;max-width:100%;height:min(78vh,40rem);justify-self:center;object-fit:cover}
 .text-grid {margin-top:2rem}
 .text-grid article {border-top:1px solid #aaa99e;padding-top:1.5rem}
 .gallery {display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:2.2rem 1.4rem}
